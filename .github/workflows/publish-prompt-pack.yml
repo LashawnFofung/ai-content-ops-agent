@@ -1,0 +1,39 @@
+# Publishes the Prompt Pack v1.0 draft release on a schedule.
+# How it works: you create the release as a DRAFT (private), and this
+# workflow flips it to public at the scheduled time.
+
+name: Publish Prompt Pack v1.0
+
+on:
+  # Cron runs in UTC. 14:00 UTC on Dec 6 = 9:00 AM Eastern (EST is UTC-5).
+  # Fields: minute hour day-of-month month day-of-week
+  schedule:
+    - cron: "0 14 6 12 *"
+  # Adds a "Run workflow" button for safe testing (dry run by default).
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: check the draft but do not publish"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write   # needed to publish a release
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          gh release view v1.0 --repo "$GITHUB_REPOSITORY" --json name,isDraft,assets \
+            --jq '"Found: \(.name) | draft: \(.isDraft) | files: \([.assets[].name] | join(", "))"'
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run: nothing was published."
+            exit 0
+          fi
+          gh release edit v1.0 --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          echo "Published: https://github.com/$GITHUB_REPOSITORY/releases/tag/v1.0"
