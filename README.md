@@ -184,6 +184,12 @@ python pipeline/vo_align.py    # → vo/01_final.wav … with word timings added
 - [Agentic Workflow Hub](https://github.com/LashawnFofung/Agentic-Workflow-Hub) — n8n agent builds
 - [AI Portfolio](https://github.com/LashawnFofung/AI-Portfolio) · [MBA Portfolio](https://github.com/LashawnFofung/MBA-IT-Management-Portfolio)
 
+## License
+
+- **Code:** MIT License (see [LICENSE](LICENSE)).
+- **Prompt Pack content:** CC BY-NC 4.0 (see [PROMPT-PACK-LICENSE.md](PROMPT-PACK-LICENSE.md)). You can share and adapt it with credit, but you can't sell it.
+- LF™ and Unfiltered Product Strategy™ names and logos are not licensed. Not affiliated with Anthropic.
+
 <div align="center">
 
 **Lashawn Fofung** · Technical Product Manager · [LinkedIn](https://www.linkedin.com/in/lashawnfofung/) · [Substack](https://lashawnfofung.substack.com/p/start-here) · [YouTube](https://www.youtube.com/playlist?list=PLba1tur-5-iU)
