@@ -184,6 +184,19 @@ python pipeline/vo_align.py    # → vo/01_final.wav … with word timings added
 - [Agentic Workflow Hub](https://github.com/LashawnFofung/Agentic-Workflow-Hub) — n8n agent builds
 - [AI Portfolio](https://github.com/LashawnFofung/AI-Portfolio) · [MBA Portfolio](https://github.com/LashawnFofung/MBA-IT-Management-Portfolio)
 
+## Prompt Pack v1.0
+
+The prompts behind my Saturday content workflow, one file per step. No account needed to read them.
+
+| Step | Prompt |
+|---|---|
+| 1 | [Interview](prompts/01-interview.md) |
+| 2 | [Script](prompts/02-script.md) |
+| 3 | [Voiceover](prompts/03-voiceover.md) |
+| 4 | [Build and review](prompts/04-build-and-review.md) |
+
+Start with the [Prompt Pack guide](prompts/README.md), or [download the whole pack](https://github.com/LashawnFofung/ai-content-ops-agent/releases/latest).
+
 ## License
 
 - **Code:** MIT License (see [LICENSE](LICENSE)).
