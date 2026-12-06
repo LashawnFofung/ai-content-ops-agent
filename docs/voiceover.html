@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Voiceover Prompt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1E19;--panel:#18342B;--line:#2B4A3F;--mint:#CBEDE0;--soft:#C9D8D1;--coral:#F4724F;--navy:#1C355E;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--soft);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:var(--mint)}a:focus-visible,button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:36px 20px 60px;display:flex;flex-direction:column;gap:28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.lf{display:flex;gap:4px}.lf span{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:17px}
+.lf .l{background:var(--navy);color:#E7EEF6;border:2px solid #95A8D2}.lf .f{background:#E7EEF6;color:var(--navy)}
+.pill{background:var(--mint);color:var(--bg);font-weight:700;font-size:12px;letter-spacing:.06em;padding:5px 11px;border-radius:999px}
+.back{font-size:14px;font-weight:600;text-decoration:none}.back:hover{text-decoration:underline}
+.steps{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.steps li a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px}
+.steps li span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--mint);font-size:13px}
+.steps li.on{border-color:var(--coral);color:#fff}.steps li.on span{background:var(--coral);color:var(--bg)}
+.k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin:0}
+h1{color:#fff;font-size:clamp(32px,5.5vw,50px);line-height:1.08;margin:4px 0 10px;letter-spacing:-.02em}
+.lede{margin:0;font-size:19px;max-width:62ch}
+h2{color:#fff;font-size:21px;margin:0 0 10px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.box ul{margin:0;padding-left:20px}.box li{margin:4px 0}
+.prompt{border-color:var(--coral)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ph h2{margin:0}
+button{font:600 14px Inter,sans-serif;background:var(--coral);color:var(--bg);border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+pre{margin:0;white-space:pre-wrap;word-wrap:break-word;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:14.5px;line-height:1.6;color:var(--mint);background:#0B1713;border:1px solid var(--line);border-radius:12px;padding:18px}
+.gh{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.ghb{display:flex;gap:8px;flex-wrap:wrap}.btn{font-weight:600;font-size:14px;text-decoration:none;background:var(--mint);color:var(--bg);border-radius:999px;padding:9px 16px}.btn.alt{background:transparent;color:var(--mint);border:1px solid var(--mint)}.note{margin:0 0 12px;font-size:15px}.ph .k{margin:0 0 2px}.hint{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.why{border-left:4px solid var(--coral);padding:4px 0 4px 14px;color:var(--mint);margin:0}
+footer{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:15px}
+footer strong{color:#fff}.motto{color:var(--coral);font-weight:700}
+</style></head><body><div class="wrap">
+<div class="top"><div class="brand"><div class="lf" aria-label="LF monogram"><span class="l">L</span><span class="f">F</span></div><span class="pill">LASHAWN IMPLEMENTS AI</span></div>
+<a class="back" href="./">← How I Implement AI With Claude</a></div>
+<ol class="steps" aria-label="My Saturday Workflow"><li class=""><a href="interview.html"><span>1</span>Interview</a></li><li class=""><a href="script.html"><span>2</span>Script</a></li><li class="on"><a href="voiceover.html" aria-current="page"><span>3</span>Voiceover</a></li><li class=""><a href="build-and-review.html"><span>4</span>Build And Review</a></li></ol>
+<header><p class="k">Step 3 of 4 · My Saturday Workflow</p><h1>My Voiceover Prompt</h1><p class="lede">I record the voiceover myself from the approved script, one voice memo per part. Claude cleans up the audio and lines it up with the scenes, without changing my words.</p></header>
+<section class="box"><h2>Before I Use These</h2><ul><li>The script is approved.</li><li>I say the part number at the start of each voice memo, so the files sort themselves.</li></ul></section>
+<section class="box prompt"><div class="ph"><div><p class="k">The prompt I started with</p><h2>Prompt 1</h2></div><button type="button" class="cp" data-t="p1">Copy Prompt</button></div><p class="note">I recorded on my iPhone, so the audio needed real cleanup. I asked Claude to act as my sound engineer.</p><pre id="p1">Act as a sound mixer and audio engineer.
+
+1. Equalize my voiceover and remove background noise.
+2. Trim long silences.
+3. Sync my voice with the slides and the script.
+4. Improve the sound quality so my voice sits well with the music.</pre></section><section class="box prompt"><div class="ph"><div><p class="k">A technical prompt for audio cleanup</p><h2>Prompt 2</h2></div><button type="button" class="cp" data-t="p2">Copy Prompt</button></div><p class="note">I also asked for a reusable script, so every recording gets the same cleanup.</p><pre id="p2">Write a production-ready Python script that uses ffmpeg (and noisereduce or Pedalboard by Spotify, if needed) to turn raw .m4a iPhone Voice Memo files into broadcast-ready .wav masters (48 kHz, 24-bit).
+
+Build an audio processing chain that runs these stages in this exact order:
+
+1. Format conversion and high-pass: Convert .m4a (AAC) to uncompressed PCM, and apply a Butterworth high-pass filter at 85 Hz (highpass=f=85) to remove handling rumble and low-end mud.
+2. Noise reduction: Apply non-stationary noise reduction tuned for speech, so the noise floor drops cleanly between phrases without clipping the ends of words.
+3. Parametric EQ: Cut boxy room tone (-3.5 dB at 320 Hz, Q=1.8), soften nasal smartphone harshness (-2.5 dB at 2.8 kHz, Q=2.2), and add studio presence (+2 dB high shelf at 8.5 kHz).
+4. De-esser and compression: Tame sibilance around 6.5 kHz, then apply a vocal compressor (acompressor: threshold -18 dB, ratio 3.5, attack 10 ms, release 80 ms, makeup 4 dB).
+5. Loudness normalization: Apply two-pass EBU R128 loudness normalization (loudnorm) at I=-16 LUFS, TP=-1.5 dBTP, and LRA=7 LU.
+
+Include command-line arguments for the input and output folders, and a flag that turns on a subtle room-plate reverb (5% wet mix), so dry vocals don&#x27;t sound sterile.</pre></section><section class="box prompt"><div class="ph"><div><p class="k">My workflow version</p><h2>Prompt 3</h2></div><button type="button" class="cp" data-t="p3">Copy Prompt</button></div><p class="note">This is the version I use now, every week. It builds on the prompt above and fits my repeatable Saturday workflow.</p><pre id="p3">I recorded the voiceover from the approved script for [Series] Ep. [N], one voice memo per part. I said the part number at the start of each one. Here are the files: [Attach files].
+
+1. Check that every part in the recording checklist is here and named by part.
+2. Clean up the audio: cut the spoken part number at the start, tighten long pauses, reduce background noise, and level the volume.
+3. Match my recording to the script, so each scene lines up with what I say.
+
+Do not change my words. If I said a number or a date differently from the script, ask me which one is right, and fix it on screen, not in my voice.</pre></section>
+<p class="hint">Replace the parts in [brackets] with your own details. Change any wording so it fits how you work.</p>
+<p class="hint"><b style="color:#fff">My prompts evolve as I build.</b> I update them as my workflow grows, and new versions will come in future Prompt Pack releases.</p>
+<section class="box gh"><div><h2>Get It On GitHub</h2><p class="note" style="margin:0">Free, and no account needed. Open the prompt file, or download all my prompts in one Prompt Pack.</p></div><div class="ghb"><a class="btn" href="https://github.com/LashawnFofung/ai-content-ops-agent/blob/main/prompts/03-voiceover.md">Open On GitHub ↗</a><a class="btn alt" href="https://github.com/LashawnFofung/ai-content-ops-agent/releases/latest">Download Prompt Pack ↗</a></div></section>
+<section class="box"><h2>What I Check Before I Say Yes</h2><ul><li>Every part is there, in order.</li><li>It still sounds like my real voice.</li><li>Any mismatch between my recording and the script came back to me as a question.</li></ul></section>
+<p class="why">My real voice is what makes the content mine. Claude handles the cleanup so I only record once.</p>
+<footer><span><strong>Lashawn Fofung, MBA, PMP, CSM, CSPO</strong> · Unfiltered Product Strategy™ · <a href="https://lashawnfofung.substack.com/p/start-here">Start here</a></span><span class="motto">Learn. Apply. Grow. Repeat.</span></footer>
+</div>
+<script>
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{const el=document.getElementById(b.dataset.t);
+try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied';}catch(_){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Copy';}
+setTimeout(()=>b.textContent='Copy Prompt',1800);}));
+</script></body></html>

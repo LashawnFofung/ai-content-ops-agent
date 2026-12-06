@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Script Prompt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1E19;--panel:#18342B;--line:#2B4A3F;--mint:#CBEDE0;--soft:#C9D8D1;--coral:#F4724F;--navy:#1C355E;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--soft);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:var(--mint)}a:focus-visible,button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:36px 20px 60px;display:flex;flex-direction:column;gap:28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.lf{display:flex;gap:4px}.lf span{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:17px}
+.lf .l{background:var(--navy);color:#E7EEF6;border:2px solid #95A8D2}.lf .f{background:#E7EEF6;color:var(--navy)}
+.pill{background:var(--mint);color:var(--bg);font-weight:700;font-size:12px;letter-spacing:.06em;padding:5px 11px;border-radius:999px}
+.back{font-size:14px;font-weight:600;text-decoration:none}.back:hover{text-decoration:underline}
+.steps{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.steps li a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px}
+.steps li span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--mint);font-size:13px}
+.steps li.on{border-color:var(--coral);color:#fff}.steps li.on span{background:var(--coral);color:var(--bg)}
+.k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin:0}
+h1{color:#fff;font-size:clamp(32px,5.5vw,50px);line-height:1.08;margin:4px 0 10px;letter-spacing:-.02em}
+.lede{margin:0;font-size:19px;max-width:62ch}
+h2{color:#fff;font-size:21px;margin:0 0 10px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.box ul{margin:0;padding-left:20px}.box li{margin:4px 0}
+.prompt{border-color:var(--coral)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ph h2{margin:0}
+button{font:600 14px Inter,sans-serif;background:var(--coral);color:var(--bg);border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+pre{margin:0;white-space:pre-wrap;word-wrap:break-word;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:14.5px;line-height:1.6;color:var(--mint);background:#0B1713;border:1px solid var(--line);border-radius:12px;padding:18px}
+.gh{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.ghb{display:flex;gap:8px;flex-wrap:wrap}.btn{font-weight:600;font-size:14px;text-decoration:none;background:var(--mint);color:var(--bg);border-radius:999px;padding:9px 16px}.btn.alt{background:transparent;color:var(--mint);border:1px solid var(--mint)}.note{margin:0 0 12px;font-size:15px}.ph .k{margin:0 0 2px}.hint{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.why{border-left:4px solid var(--coral);padding:4px 0 4px 14px;color:var(--mint);margin:0}
+footer{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:15px}
+footer strong{color:#fff}.motto{color:var(--coral);font-weight:700}
+</style></head><body><div class="wrap">
+<div class="top"><div class="brand"><div class="lf" aria-label="LF monogram"><span class="l">L</span><span class="f">F</span></div><span class="pill">LASHAWN IMPLEMENTS AI</span></div>
+<a class="back" href="./">← How I Implement AI With Claude</a></div>
+<ol class="steps" aria-label="My Saturday Workflow"><li class=""><a href="interview.html"><span>1</span>Interview</a></li><li class="on"><a href="script.html" aria-current="page"><span>2</span>Script</a></li><li class=""><a href="voiceover.html"><span>3</span>Voiceover</a></li><li class=""><a href="build-and-review.html"><span>4</span>Build And Review</a></li></ol>
+<header><p class="k">Step 2 of 4 · My Saturday Workflow</p><h1>My Script Prompt</h1><p class="lede">Claude turns my interview answers into a script that follows the same framework every episode. I approve it before I record anything.</p></header>
+<section class="box"><h2>Before I Use These</h2><ul><li>My interview answers are approved.</li><li>The previous episode&#x27;s script is in the project, so the structure stays the same.</li></ul></section>
+<section class="box prompt"><div class="ph"><div><p class="k">The prompt I started with</p><h2>Prompt 1</h2></div><button type="button" class="cp" data-t="p1">Copy Prompt</button></div><p class="note">My channel is a collection of my projects, experience, and knowledge. This is the prompt that started my first animated video and its voiceover script.</p><pre id="p1">My channel is a collection of my projects, my experience, and what I have learned. I will start sharing these artifacts, my stories, and my takeaways along the way.
+
+Create an animated video that I can add my voiceover to, and write the voiceover script.
+
+Start the script with this:
+&quot;Hi. Are you someone whose experience, career goals, and interests don&#x27;t fit in one box? Then you&#x27;re in the right place. Join me as I share where I&#x27;ve been, where I am now, and where I&#x27;m going: 20+ years of clinical experience that pivoted into a wide range of technical paths.&quot;</pre></section><section class="box prompt"><div class="ph"><div><p class="k">My workflow version</p><h2>Prompt 2</h2></div><button type="button" class="cp" data-t="p2">Copy Prompt</button></div><p class="note">This is the version I use now, every week. It builds on the prompt above and fits my repeatable Saturday workflow.</p><pre id="p2">Build the script for [Series] Ep. [N] from my interview answers only.
+
+Follow my episode framework, about 4:30 to 6 minutes:
+1. Hook (under 30 seconds): one proof line and one promise.
+2. Series open: welcome back, what the last episode covered, and where this one starts.
+3. Five points. Each point has a hook, an explanation, a story, and a wrap-up.
+4. Close: why it matters, one action for this week, a pointer to the earlier episodes in the series (never name the next episode), a subscribe reminder, and my motto.
+
+Write it in my voice: plain words and full sentences. Mark pauses with (pause).
+
+Add a scene plan table (scene, on-screen visual, voiceover part) and a recording checklist with one voice memo per part.
+
+Mark any gap as a question for me. Show me the script for approval before anything else.</pre></section>
+<p class="hint">Replace the parts in [brackets] with your own details. Change any wording so it fits how you work.</p>
+<p class="hint"><b style="color:#fff">My prompts evolve as I build.</b> I update them as my workflow grows, and new versions will come in future Prompt Pack releases.</p>
+<section class="box gh"><div><h2>Get It On GitHub</h2><p class="note" style="margin:0">Free, and no account needed. Open the prompt file, or download all my prompts in one Prompt Pack.</p></div><div class="ghb"><a class="btn" href="https://github.com/LashawnFofung/ai-content-ops-agent/blob/main/prompts/02-script.md">Open On GitHub ↗</a><a class="btn alt" href="https://github.com/LashawnFofung/ai-content-ops-agent/releases/latest">Download Prompt Pack ↗</a></div></section>
+<section class="box"><h2>What I Check Before I Say Yes</h2><ul><li>Every fact traces back to my interview answers.</li><li>It sounds like me when I read it out loud.</li><li>The recording checklist matches the number of parts.</li></ul></section>
+<p class="why">A repeatable framework means I never start from a blank page, and every episode feels like part of the same series.</p>
+<footer><span><strong>Lashawn Fofung, MBA, PMP, CSM, CSPO</strong> · Unfiltered Product Strategy™ · <a href="https://lashawnfofung.substack.com/p/start-here">Start here</a></span><span class="motto">Learn. Apply. Grow. Repeat.</span></footer>
+</div>
+<script>
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{const el=document.getElementById(b.dataset.t);
+try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied';}catch(_){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Copy';}
+setTimeout(()=>b.textContent='Copy Prompt',1800);}));
+</script></body></html>

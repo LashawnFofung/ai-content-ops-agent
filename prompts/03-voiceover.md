@@ -70,6 +70,6 @@ Replace the parts in [brackets] with your own details. Change any wording so it 
 
 [1. Interview](01-interview.md) · [2. Script](02-script.md) · [3. Voiceover](03-voiceover.md) · [4. Build And Review](04-build-and-review.md)
 
-[How I Implement AI With Claude](https://claude.ai/artifact/ERKqBMjHe31Ny296ns6wsX) · [Start here](https://lashawnfofung.substack.com/p/start-here)
+[How I Implement AI With Claude](https://lashawnfofung.github.io/ai-content-ops-agent/) · [Start here](https://lashawnfofung.substack.com/p/start-here)
 
 *Learn. Apply. Grow. Repeat.*

@@ -4,7 +4,7 @@
 
 > No account needed. To copy a prompt, click the copy icon in the top-right corner of its box.
 
-On Sunday, Claude builds the video and images from my recording. I review every file before anything is scheduled.
+Claude builds the video and images from my recording. I review every file before anything is scheduled.
 
 ## Before I Use These
 
@@ -29,7 +29,7 @@ This is the version I use now, every week. It builds on the prompt above and fit
 Build [Series] Ep. [N] from my approved script and cleaned voiceover.
 
 1. Long-form video (16:9) in my brand look.
-2. Two Shorts (9:16, 30 to 45 seconds each). Each Short covers one point from the episode, with captions and an end card that points to the full episode.
+2. Four to five Shorts (9:16, 20 to 50 seconds each). Each Short covers one point from the episode, with captions and an end card that points to the full episode.
 3. Thumbnail, Short covers, and post images. Keep every title and face inside the safe zone, so nothing gets cropped on any platform.
 
 Name the files in posting order. Then send me the renders to review. Nothing gets scheduled or posted until I approve each file.
@@ -49,6 +49,6 @@ Replace the parts in [brackets] with your own details. Change any wording so it 
 
 [1. Interview](01-interview.md) · [2. Script](02-script.md) · [3. Voiceover](03-voiceover.md) · [4. Build And Review](04-build-and-review.md)
 
-[How I Implement AI With Claude](https://claude.ai/artifact/ERKqBMjHe31Ny296ns6wsX) · [Start here](https://lashawnfofung.substack.com/p/start-here)
+[How I Implement AI With Claude](https://lashawnfofung.github.io/ai-content-ops-agent/) · [Start here](https://lashawnfofung.substack.com/p/start-here)
 
 *Learn. Apply. Grow. Repeat.*

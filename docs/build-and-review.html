@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Build And Review Prompt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1E19;--panel:#18342B;--line:#2B4A3F;--mint:#CBEDE0;--soft:#C9D8D1;--coral:#F4724F;--navy:#1C355E;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--soft);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:var(--mint)}a:focus-visible,button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:36px 20px 60px;display:flex;flex-direction:column;gap:28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.lf{display:flex;gap:4px}.lf span{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:17px}
+.lf .l{background:var(--navy);color:#E7EEF6;border:2px solid #95A8D2}.lf .f{background:#E7EEF6;color:var(--navy)}
+.pill{background:var(--mint);color:var(--bg);font-weight:700;font-size:12px;letter-spacing:.06em;padding:5px 11px;border-radius:999px}
+.back{font-size:14px;font-weight:600;text-decoration:none}.back:hover{text-decoration:underline}
+.steps{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.steps li a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px}
+.steps li span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--mint);font-size:13px}
+.steps li.on{border-color:var(--coral);color:#fff}.steps li.on span{background:var(--coral);color:var(--bg)}
+.k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin:0}
+h1{color:#fff;font-size:clamp(32px,5.5vw,50px);line-height:1.08;margin:4px 0 10px;letter-spacing:-.02em}
+.lede{margin:0;font-size:19px;max-width:62ch}
+h2{color:#fff;font-size:21px;margin:0 0 10px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.box ul{margin:0;padding-left:20px}.box li{margin:4px 0}
+.prompt{border-color:var(--coral)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ph h2{margin:0}
+button{font:600 14px Inter,sans-serif;background:var(--coral);color:var(--bg);border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+pre{margin:0;white-space:pre-wrap;word-wrap:break-word;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:14.5px;line-height:1.6;color:var(--mint);background:#0B1713;border:1px solid var(--line);border-radius:12px;padding:18px}
+.gh{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.ghb{display:flex;gap:8px;flex-wrap:wrap}.btn{font-weight:600;font-size:14px;text-decoration:none;background:var(--mint);color:var(--bg);border-radius:999px;padding:9px 16px}.btn.alt{background:transparent;color:var(--mint);border:1px solid var(--mint)}.note{margin:0 0 12px;font-size:15px}.ph .k{margin:0 0 2px}.hint{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.why{border-left:4px solid var(--coral);padding:4px 0 4px 14px;color:var(--mint);margin:0}
+footer{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:15px}
+footer strong{color:#fff}.motto{color:var(--coral);font-weight:700}
+</style></head><body><div class="wrap">
+<div class="top"><div class="brand"><div class="lf" aria-label="LF monogram"><span class="l">L</span><span class="f">F</span></div><span class="pill">LASHAWN IMPLEMENTS AI</span></div>
+<a class="back" href="./">← How I Implement AI With Claude</a></div>
+<ol class="steps" aria-label="My Saturday Workflow"><li class=""><a href="interview.html"><span>1</span>Interview</a></li><li class=""><a href="script.html"><span>2</span>Script</a></li><li class=""><a href="voiceover.html"><span>3</span>Voiceover</a></li><li class="on"><a href="build-and-review.html" aria-current="page"><span>4</span>Build And Review</a></li></ol>
+<header><p class="k">Step 4 of 4 · My Saturday Workflow</p><h1>My Build And Review Prompt</h1><p class="lede">Claude builds the video and images from my recording. I review every file before anything is scheduled.</p></header>
+<section class="box"><h2>Before I Use These</h2><ul><li>The cleaned voiceover is ready.</li><li>My brand colors, logo, and safe zones are saved in the project.</li></ul></section>
+<section class="box prompt"><div class="ph"><div><p class="k">The prompt I started with</p><h2>Prompt 1</h2></div><button type="button" class="cp" data-t="p1">Copy Prompt</button></div><p class="note">Once the voiceover was clean, this short prompt lined everything up.</p><pre id="p1">Match my voiceover to the video.
+
+Line up each slide and animation with what I am saying, so the visuals change when my words do. Then send me the video to review before anything is posted.</pre></section><section class="box prompt"><div class="ph"><div><p class="k">My workflow version</p><h2>Prompt 2</h2></div><button type="button" class="cp" data-t="p2">Copy Prompt</button></div><p class="note">This is the version I use now, every week. It builds on the prompt above and fits my repeatable Saturday workflow.</p><pre id="p2">Build [Series] Ep. [N] from my approved script and cleaned voiceover.
+
+1. Long-form video (16:9) in my brand look.
+2. Four to five Shorts (9:16, 20 to 50 seconds each). Each Short covers one point from the episode, with captions and an end card that points to the full episode.
+3. Thumbnail, Short covers, and post images. Keep every title and face inside the safe zone, so nothing gets cropped on any platform.
+
+Name the files in posting order. Then send me the renders to review. Nothing gets scheduled or posted until I approve each file.</pre></section>
+<p class="hint">Replace the parts in [brackets] with your own details. Change any wording so it fits how you work.</p>
+<p class="hint"><b style="color:#fff">My prompts evolve as I build.</b> I update them as my workflow grows, and new versions will come in future Prompt Pack releases.</p>
+<section class="box gh"><div><h2>Get It On GitHub</h2><p class="note" style="margin:0">Free, and no account needed. Open the prompt file, or download all my prompts in one Prompt Pack.</p></div><div class="ghb"><a class="btn" href="https://github.com/LashawnFofung/ai-content-ops-agent/blob/main/prompts/04-build-and-review.md">Open On GitHub ↗</a><a class="btn alt" href="https://github.com/LashawnFofung/ai-content-ops-agent/releases/latest">Download Prompt Pack ↗</a></div></section>
+<section class="box"><h2>What I Check Before I Say Yes</h2><ul><li>Captions match what I said.</li><li>Titles and faces are not cropped on a phone.</li><li>Every file is named in posting order and ready for my weekend package.</li></ul></section>
+<p class="why">Claude builds; I decide. Review is the last gate before my content goes out, and publishing stays my job.</p>
+<footer><span><strong>Lashawn Fofung, MBA, PMP, CSM, CSPO</strong> · Unfiltered Product Strategy™ · <a href="https://lashawnfofung.substack.com/p/start-here">Start here</a></span><span class="motto">Learn. Apply. Grow. Repeat.</span></footer>
+</div>
+<script>
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{const el=document.getElementById(b.dataset.t);
+try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied';}catch(_){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press Copy';}
+setTimeout(()=>b.textContent='Copy Prompt',1800);}));
+</script></body></html>

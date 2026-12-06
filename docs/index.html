@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Implement AI With Claude</title>
+<meta name="description" content="How Lashawn Fofung runs her brand, content, and course with Claude: projects, skills, Claude Code, guardrails, and the free Prompt Pack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F1E19; --panel:#18342B; --line:#2B4A3F; --mint:#CBEDE0; --soft:#C9D8D1; --coral:#F4724F; --navy:#1C355E;
+  --display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--soft);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:var(--mint)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px;display:flex;flex-direction:column;gap:44px}
+header{display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.lf{display:flex;gap:4px}.lf span{width:34px;height:34px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:19px}
+.lf .l{background:var(--navy);color:#E7EEF6;border:2px solid #95A8D2}.lf .f{background:#E7EEF6;color:var(--navy)}
+.tm{font-size:.6em;vertical-align:super;color:var(--mint)}
+.pill{background:var(--mint);color:var(--bg);font-weight:700;font-size:13px;letter-spacing:.06em;padding:6px 12px;border-radius:999px}
+h1{font-family:var(--display);color:#fff;font-size:clamp(34px,6vw,58px);line-height:1.05;margin:6px 0 0;text-wrap:balance;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--coral)}
+.lede{max-width:65ch;margin:0;font-size:19px}
+h2{font-family:var(--display);color:#fff;font-size:28px;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0 0 18px;max-width:65ch}
+.flow{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;overflow-x:auto}
+.flow svg{display:block;min-width:760px;width:100%;height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;color:#fff;font-size:20px}
+.card p{margin:0}
+.k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+.proof{font-size:15px}
+.pkg{margin-top:18px;background:var(--panel);border:1px solid var(--coral);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;max-width:820px}
+.pkg h3{margin:4px 0 0;color:#fff;font-size:19px}.pkg p{margin:0}.pkg ul,.pkg ol{margin:0;padding-left:20px}
+.more{margin-top:auto;font-size:13px;font-weight:600;color:var(--coral);text-decoration:none}.more:hover{text-decoration:underline}.pkg li{margin:4px 0}.pl{font-size:14px;font-weight:600;color:var(--coral);white-space:nowrap}.pkg b{color:#fff}
+.try{margin-top:auto!important;padding:10px 12px;border-radius:10px;background:rgba(203,237,224,.08);border:1px solid var(--line);font-size:15px}.try b{color:var(--coral)}
+.why{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;max-width:820px}
+.why p{margin:0}.why li{margin:4px 0}.why b{color:#fff}
+.quote{border-left:4px solid var(--coral);padding-left:14px;color:var(--mint);font-style:italic}
+.stamp{margin:0;font-size:14px;font-weight:600;color:var(--mint)}
+.stale{margin:0;padding:12px 16px;border-left:4px solid var(--coral);background:var(--panel);border-radius:0 12px 12px 0;color:#fff;font-size:15px}
+.log{margin:0;padding-left:18px}.log b{color:#fff;margin-right:6px}
+.summary{margin:0 0 18px;padding:12px 16px;border-left:4px solid var(--mint);background:var(--panel);border-radius:0 12px 12px 0;color:#fff;font-size:15px}
+ul.clean{margin:0;padding-left:18px}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gate{border-left:4px solid var(--coral);background:var(--panel);padding:14px 16px;border-radius:0 12px 12px 0}
+.gate b{color:#fff;display:block}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.role{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.role.me{border-color:var(--coral)}.role h3{margin:0;color:#fff;font-size:20px}.role ul{margin:0;padding-left:20px}.role li{margin:5px 0}.role .k{color:var(--coral)}.role.cl .k{color:var(--mint)}
+.lesson{background:var(--panel);border:1px solid var(--coral);border-radius:16px;padding:20px;max-width:760px}
+.lesson b{color:var(--coral)}
+.note{font-size:14px;color:var(--mint);opacity:.85}
+.week{display:grid;gap:14px;margin-bottom:10px}
+.week.w3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rowh{margin:18px 0 10px;color:#fff;font-size:17px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:170px}
+.day.make{border-color:var(--coral)}
+.day b{color:#fff;font-size:15px}
+.day .t{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mint)}
+.day.make .t{color:var(--coral)}
+.day p{margin:0;font-size:14px;line-height:1.45}
+.day ul{margin:0;padding-left:16px;font-size:14px;line-height:1.45}.day li{margin:0 0 6px}
+.day.weekday{padding:18px 20px;margin-bottom:10px;min-height:0}.day.weekday ul{font-size:15px;line-height:1.5}.day.weekday li b{color:#fff;font-size:inherit}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:2px solid var(--line)}
+.legend .lm::before{border-color:var(--coral)}
+footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:15px}
+footer strong{color:#fff}
+.motto{color:var(--coral);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="lf" aria-label="LF monogram"><span class="l">L</span><span class="f">F</span></div><span class="tm">™</span><span class="pill">LASHAWN IMPLEMENTS AI</span></div>
+    <h1>How I Implement AI <em>With Claude</em></h1>
+    <p class="lede">This is the setup I use to run my brand, my content, and my course. It has two projects, a set of skills I built, a Claude Code repo, and shared docs and sheets as the source of truth. Use it as a resource, and see where my skills are today.</p>
+    <p class="stamp">Version 1.0 · Last updated December 6, 2026 · Reviewed every quarter</p>
+    <p class="stale" id="stale" hidden></p>
+  </header>
+
+  <section aria-labelledby="why-h">
+    <h2 id="why-h">Why I Built This Page</h2>
+    <div class="why">
+      <p>When I started building with AI, I learned the most from people who shared their setup and their journey. This page is my way of doing the same. It is a free resource for new creators and product managers who are asking, "How do I set up AI in my workflow?"</p>
+      <ul class="clean">
+        <li><b>A resource you can use.</b> It shows how my projects, skills, docs, and guardrails fit together, so you can borrow what works for you.</li>
+        <li><b>Proof, not just claims.</b> Each area links to real work: my repo, my write-up, a video my agent made, and a prototype real users tested.</li>
+        <li><b>A growth curve in public.</b> I review this page every quarter. As my setup grows, this page changes, and the log at the bottom shows what changed.</li>
+        <li><b>Privacy by design.</b> My course details, my employer, and anything private stay off this page.</li>
+      </ul>
+      <p class="quote">"AI level sets us all. We all get to start at the same time pretty much and have access to the same tools and opportunities. Follow my journey to help you along yours."</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="flow-h">
+    <h2 id="flow-h">How The Pieces Connect</h2>
+    <p class="sub">Every piece of work starts with me and ends with my yes. Claude does the drafting, building, and checking in between.</p>
+    <div class="flow">
+      <svg viewBox="0 0 900 300" role="img" aria-label="Flow: Me, to Projects, to Skills and Claude Code, to Docs, Sheets and files, to my approval, to published content">
+        <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#CBEDE0"/></marker></defs>
+        <g font-family="Inter,sans-serif" text-anchor="middle">
+          <rect x="10" y="110" width="120" height="80" rx="14" fill="#F4724F"/><text x="70" y="146" font-size="17" font-weight="800" fill="#0F1E19">Me</text><text x="70" y="168" font-size="12" fill="#0F1E19">Ideas · Facts</text>
+          <rect x="170" y="40" width="160" height="90" rx="14" fill="#18342B" stroke="#CBEDE0"/><text x="250" y="78" font-size="15" font-weight="700" fill="#fff">Brand Strategist</text><text x="250" y="100" font-size="12" fill="#C9D8D1">Project</text>
+          <rect x="170" y="170" width="160" height="90" rx="14" fill="#18342B" stroke="#CBEDE0"/><text x="250" y="208" font-size="15" font-weight="700" fill="#fff">PM Course</text><text x="250" y="230" font-size="12" fill="#C9D8D1">Project</text>
+          <rect x="370" y="40" width="160" height="90" rx="14" fill="#18342B" stroke="#F4724F"/><text x="450" y="78" font-size="15" font-weight="700" fill="#fff">Skills</text><text x="450" y="100" font-size="12" fill="#C9D8D1">Repeatable Workflows</text>
+          <rect x="370" y="170" width="160" height="90" rx="14" fill="#18342B" stroke="#F4724F"/><text x="450" y="208" font-size="15" font-weight="700" fill="#fff">Claude Code</text><text x="450" y="230" font-size="12" fill="#C9D8D1">Content Agent Repo</text>
+          <rect x="570" y="105" width="150" height="90" rx="14" fill="#18342B" stroke="#CBEDE0"/><text x="645" y="143" font-size="15" font-weight="700" fill="#fff">Docs · Sheets</text><text x="645" y="165" font-size="12" fill="#C9D8D1">Source Of Truth</text>
+          <rect x="760" y="105" width="130" height="90" rx="14" fill="#CBEDE0"/><text x="825" y="143" font-size="15" font-weight="800" fill="#0F1E19">My Yes</text><text x="825" y="165" font-size="12" fill="#0F1E19">Then It Posts</text>
+          <path d="M130 140 L168 90" stroke="#CBEDE0" stroke-width="2" fill="none" marker-end="url(#a)"/>
+          <path d="M130 160 L168 210" stroke="#CBEDE0" stroke-width="2" fill="none" marker-end="url(#a)"/>
+          <path d="M330 85 L368 85" stroke="#CBEDE0" stroke-width="2" marker-end="url(#a)"/>
+          <path d="M330 215 L368 215" stroke="#CBEDE0" stroke-width="2" marker-end="url(#a)"/>
+          <path d="M250 130 L250 168" stroke="#F4724F" stroke-width="2" stroke-dasharray="5 5"/><text x="292" y="154" font-size="11" fill="#F4724F">Sync</text>
+          <path d="M530 85 L568 130" stroke="#CBEDE0" stroke-width="2" fill="none" marker-end="url(#a)"/>
+          <path d="M530 215 L568 170" stroke="#CBEDE0" stroke-width="2" fill="none" marker-end="url(#a)"/>
+          <path d="M720 150 L758 150" stroke="#CBEDE0" stroke-width="2" marker-end="url(#a)"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section aria-labelledby="who-h">
+    <h2 id="who-h">Who Does What</h2>
+    <p class="sub">I bring the ideas, the facts, my voice, and every decision. Claude does the building. Nothing moves to the next step until I say yes.</p>
+    <div class="roles">
+      <div class="role me"><span class="k">Me</span><h3>I Decide, Record, And Publish</h3><ul>
+        <li><b>Ideas and direction:</b> I choose the series, the topic, and what each episode is about.</li>
+        <li><b>Facts:</b> I answer the interview questions in my own words.</li>
+        <li><b>Approvals:</b> I approve every interview, script, video, and caption. Friday evening is for reviews and decisions.</li>
+        <li><b>My voice:</b> I record every voiceover myself on Saturday.</li>
+        <li><b>Publishing:</b> On Sunday, I upload and schedule the week. Instagram stays by hand, in the app.</li>
+      </ul></div>
+      <div class="role cl"><span class="k">Claude</span><h3>Claude Asks, Drafts, And Builds</h3><ul>
+        <li><b>Interviews:</b> Claude asks the questions and logs my answers.</li>
+        <li><b>Drafts:</b> Claude writes the scripts, scene plans, titles, descriptions, and captions for my review.</li>
+        <li><b>Audio:</b> Claude cleans up my voiceover without changing my words.</li>
+        <li><b>Builds:</b> Claude builds the videos, Shorts, covers, thumbnails, and infographics during the week, two weeks ahead.</li>
+        <li><b>Packages and records:</b> Claude delivers my weekend packages every Friday and keeps my asset record up to date.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="areas-h">
+    <h2 id="areas-h">My Claude Setup, Area By Area</h2>
+    <p class="sub">Every part of this setup runs in my real work every week. Each card shows what the area is, how I use it, and one thing you can try first. Where there is public proof, the link is on the card.</p>
+    <p class="summary"><b>Where I am today:</b> Building and Teaching in every area. I build my own workflows with each one, and I can show you how to set it up. (December 2026)</p>
+    <div class="grid">
+      <article class="card"><span class="k">Projects</span><h3>Two Projects, Kept Apart</h3><p>Brand Strategist runs my content and brand. My second project runs my PM course (coming soon). Each project has its own instructions, files, and memory. A sync skill hands decisions between them.</p><p class="try"><b>Try this:</b> Give each big area of your work its own project, with its own instructions.</p></article>
+      <article class="card"><span class="k">Skills</span><h3>Workflows I Built</h3><ul class="clean"><li>Career Pivot Episode Pipeline</li><li>Weekend Content Packages</li><li>Alignment Meeting With My Agent Team</li><li>Center-Safe Design For Every Platform</li><li>Course Practice Coach</li><li>Project Sync</li><li>Comment Check</li><li>GitHub Promo Cleanup</li></ul><p class="try"><b>Try this:</b> Turn one task you repeat every week into a skill.</p></article>
+      <article class="card"><span class="k">Claude Code</span><h3>My Content Agent</h3><p>It turns one voice recording into a long-form video, Shorts, and a podcast episode. Its rules live in CLAUDE.md, and five approval gates keep me in the loop.</p><p class="proof"><a href="https://github.com/LashawnFofung/ai-content-ops-agent">Repo</a> · <a href="https://lashawnfofung.substack.com/p/i-built-an-ai-agent-to-run-my-content">Write-up</a> · <a href="https://youtu.be/-xgSDyY_rVA">First episode it made</a></p><p class="try"><b>Try this:</b> Write your rules in one CLAUDE.md file, so every session follows them.</p></article>
+      <article class="card"><span class="k">Docs and Sheets</span><h3>One Source Of Truth</h3><p>My Brand &amp; Content Plan, Digital Asset Record, brand kit, and course rollout plan live here. Both projects read and update the same live docs.</p><p class="try"><b>Try this:</b> Keep one live record of your files and links, and update it every time you approve something.</p></article>
+      <article class="card"><span class="k">Scheduling, browser, connectors</span><h3>Work That Runs On Time</h3><p class="proof"><b style="color:#fff">Claude working alongside me:</b> Long tasks, files, my browser, and scheduled work.</p><p>That covers reminders, comment checks across platforms, and GitHub upkeep.</p><p class="try"><b>Try this:</b> Keep all your scheduling in one place, so nothing runs twice.</p></article>
+      <article class="card"><span class="k">Prompting to prototype</span><h3>Design To Working Build</h3><p>One prompt turned my Canva design into a clickable prototype that 5 real users tested.</p><p class="proof"><a href="https://lashawnfofung.github.io/BeReal-RealProcess/">Try the prototype</a></p><p class="try"><b>Try this:</b> Describe your design screen by screen in one prompt, then test it with real users.</p></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="w-h">
+    <h2 id="w-h">Content Planning: One Way To Use Claude</h2>
+    <p class="sub">If content planning is part of your work, Claude can help you plan it and work more efficiently. It can help you build workflows and processes that fit your lifestyle, not someone else's.</p>
+    <p class="sub">Here is one example of how I plan content around a full-time role and weekday commitments. Use what fits, and change the rest.</p>
+    <h3 class="rowh">All Scheduled For The Week</h3>
+    <div class="day weekday" aria-label="Monday to Thursday"><span class="t">Mon – Thu · No Production</span><b>Work, Learning, And Content That Posts On Its Own</b><ul>
+      <li><b>Monday:</b> Work, then learning and course work. Scheduled Shorts post on their own.</li>
+      <li><b>Tuesday:</b> Learning and course work.</li>
+      <li><b>Wednesday:</b> Learning and course work. A quick comment check, if there's time.</li>
+      <li><b>Thursday:</b> Learning and course work.</li>
+      <li><b>Weekly on LinkedIn:</b> My Unfiltered Infographic goes out once a week, on Tuesday or Thursday after work, depending on the content plan. LinkedIn posts never go out during work hours.</li>
+    </ul></div>
+    <h3 class="rowh">My Production Blocks: Friday, Saturday, Sunday</h3>
+    <div class="week w3" role="list" aria-label="Friday to Sunday">
+      <div class="day make" role="listitem"><span class="t">Fri · 5:30–8:30 PM</span><b>Review And Decide</b><ul><li>I review the week.</li><li>I decide what goes into the next weekend package.</li></ul><a class="more" href="#pkg">See What Is My Weekend Package ↓</a></div>
+      <div class="day make" role="listitem"><span class="t">Sat · 8 AM–2 PM</span><b>Interview And Record</b><ul><li>I work from the production pages in my weekend package.</li><li>I do the interviews, then record the voiceovers.</li></ul><a class="more" href="#pkg">See What Is My Weekend Package ↓</a></div>
+      <div class="day make" role="listitem"><span class="t">Sun · 8 AM–2 PM</span><b>Content Management</b><ul><li>I upload and schedule the week&#x27;s posts from my Content Management page.</li><li>Instagram posts stay by hand, in the app.</li></ul></div>
+    </div>
+    <div class="pkg" id="pkg">
+      <h3>What Is My Weekend Package?</h3>
+      <p>Every Friday, before my review block, Claude delivers my weekend packages for the posting week ahead, in one zip. They have three parts.</p>
+      <ul>
+        <li><b>Content Management page.</b> Every post for the week in posting order, with copy buttons for titles, captions, and first comments.</li>
+        <li><b>Production pages.</b> The steps that prepare next week's content, in order, with the file names I should expect. See My Saturday Workflow below.</li>
+        <li><b>Upload files.</b> Every video, cover, and image, named in posting order and sorted by platform.</li>
+      </ul>
+      <h3>How It Streamlines My Weekend</h3>
+      <ul>
+        <li>I make decisions on Friday evening, so the weekend is for making, not deciding.</li>
+        <li>Everything for the week is in one place, so I never search for a file or a caption.</li>
+        <li>I review and approve once, then upload and schedule in one sitting.</li>
+        <li>It arrives one week ahead, so I always have a cushion if life gets busy.</li>
+        <li>When I paste my status back, Claude updates my records, so nothing is tracked twice.</li>
+      </ul>
+      <h3>My Saturday Workflow: Interview, Script, Voiceover</h3>
+      <p>The production pages set up next week's content in this order. Each step needs my yes before the next one starts.</p>
+      <ol>
+        <li><b>Interview.</b> Claude asks the questions, and I answer in my own words. <a class="pl" href="interview.html">See my prompt →</a></li>
+        <li><b>Script.</b> Claude builds the script from my answers, and I approve it. This is why the interview always comes first. <a class="pl" href="script.html">See my prompt →</a></li>
+        <li><b>Voiceover.</b> I record the voiceover from the approved script. <a class="pl" href="voiceover.html">See my prompt →</a></li>
+        <li><b>Build and review.</b> Claude builds the video and images from my recording, and I review them before anything is scheduled. <a class="pl" href="build-and-review.html">See my prompt →</a></li>
+      </ol>
+      <p><b>Get all four prompts free:</b> <a href="https://github.com/LashawnFofung/ai-content-ops-agent/releases/latest">Download the Prompt Pack ↗</a></p>
+      <p class="note" style="margin:0">My prompts evolve as I build. I update them as my workflow grows, and new versions will come in future Prompt Pack releases.</p>
+    </div>
+    <div class="legend"><span class="lm">My production blocks (15 hours a week)</span><span>Protected for work and weekday commitments</span></div>
+    <p class="note" style="margin-top:10px"><b>What keeps it manageable for me:</b> One weekend checklist, one asset record for every file and link, and nothing posting without my yes. Your rhythm can look completely different. Claude can help you design the one that works for you.</p>
+    <p class="note">Posting times start from 2026 audience timing studies (LinkedIn after work, Shorts at midday and evening) and shift with my own analytics. I change one time slot at a time and review it every four weeks.</p>
+  </section>
+
+  <section aria-labelledby="g-h">
+    <h2 id="g-h">The Guardrails I Keep</h2>
+    <div class="gates">
+      <div class="gate"><b>Nothing Posts Without My Yes</b>Drafts and files are Claude's job. Publishing is mine.</div>
+      <div class="gate"><b>Facts Only From Me</b>Gaps become questions, not guesses.</div>
+      <div class="gate"><b>Privacy First</b>No employer details and no patient details.</div>
+      <div class="gate"><b>Re-Test Old Builds</b>Routine upkeep found a silent bug in my AI demo. <a href="https://youtu.be/kluBpViNKEE">Watch the recap</a></div>
+    </div>
+  </section>
+
+  <section class="lesson" aria-labelledby="l-h">
+    <h2 id="l-h">Where I Keep Automation Out</h2>
+    <p>As a newer content creator, I'm still learning what each platform allows. Instagram is strict about automated activity, so account setup, profile edits, scheduling, and posting there happen by hand in the app.</p>
+    <p><b>My rule: AI helps me create, and I post.</b> Claude writes the captions and makes the files; I publish. Check each platform's rules on automation before you let AI touch an account.</p>
+  </section>
+
+  <section aria-labelledby="log-h">
+    <h2 id="log-h">What Changed</h2>
+    <p class="sub">I review this page every quarter. Each new version gets one line here, so you can see how my setup grows.</p>
+    <ul class="log">
+      <li><b>v1.0 · December 6, 2026</b> First release, with Prompt Pack v1.0.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span><strong>Lashawn Fofung, MBA, PMP, CSM, CSPO</strong> · Unfiltered Product Strategy™ · <a href="https://lashawnfofung.substack.com/p/start-here">Start here</a></span>
+    <span class="motto">Learn. Apply. Grow. Repeat.</span>
+  </footer>
+</div>
+<script>
+const LAST_UPDATED=new Date('2026-12-06T12:00:00');
+(function(){const months=Math.floor((Date.now()-LAST_UPDATED.getTime())/(1000*60*60*24*30.44));
+  if(months>=6){const el=document.getElementById('stale');const span=months>=24?Math.floor(months/12)+' years':months+' months';
+    el.innerHTML='This page was last updated '+span+' ago. My setup may have changed. See my latest on <a href="https://lashawnfofung.substack.com/p/start-here">Substack</a>.';el.hidden=false;}})();
+</script>
+</body>
+</html>

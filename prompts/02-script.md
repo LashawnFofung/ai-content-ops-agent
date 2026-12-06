@@ -35,7 +35,7 @@ Follow my episode framework, about 4:30 to 6 minutes:
 1. Hook (under 30 seconds): one proof line and one promise.
 2. Series open: welcome back, what the last episode covered, and where this one starts.
 3. Five points. Each point has a hook, an explanation, a story, and a wrap-up.
-4. Close: why it matters, one action for this week, my motto, a tease for the next episode, and a subscribe reminder.
+4. Close: why it matters, one action for this week, a pointer to the earlier episodes in the series (never name the next episode), a subscribe reminder, and my motto.
 
 Write it in my voice: plain words and full sentences. Mark pauses with (pause).
 
@@ -58,6 +58,6 @@ Replace the parts in [brackets] with your own details. Change any wording so it 
 
 [1. Interview](01-interview.md) · [2. Script](02-script.md) · [3. Voiceover](03-voiceover.md) · [4. Build And Review](04-build-and-review.md)
 
-[How I Implement AI With Claude](https://claude.ai/artifact/ERKqBMjHe31Ny296ns6wsX) · [Start here](https://lashawnfofung.substack.com/p/start-here)
+[How I Implement AI With Claude](https://lashawnfofung.github.io/ai-content-ops-agent/) · [Start here](https://lashawnfofung.substack.com/p/start-here)
 
 *Learn. Apply. Grow. Repeat.*
